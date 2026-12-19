@@ -430,7 +430,7 @@ $('#vrate').oninput=e=>{rate=parseFloat(e.target.value);$('#rlab').textContent=r
 $('#vrate').onchange=()=>{LS.set('vocali_rate',rate);speak('Ape, elefante, isola.',true);};
 $('#vtry').onclick=()=>speak('Ciao bambini! A, come ape. E, come elefante.',true);
 
-function praise(){const p=document.createElement('div');p.className='praise';p.textContent=rnd(PRAISE);document.body.appendChild(p);setTimeout(()=>p.remove(),1400);}
+function praise(){/* niente scritte di lode */}
 function confetti(){for(let i=0;i<70;i++){const c=document.createElement('div');c.className='cf';
   c.style.left=Math.random()*100+'vw';c.style.background=COL[rnd(VOW)];c.style.animationDuration=(1.8+Math.random()*1.6)+'s';
   c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4000);}}
@@ -507,7 +507,7 @@ function finish(st,res,again,gioco){
   <p style="font-size:20px">✅ Corrette: <b>${s}</b> &nbsp; ❌ Sbagliate: <b>${ko}</b></p>
   ${sendHTML(gioco,s,ko)}
   <div class="row"><button class="btn main" id="again">🔄 GIOCA ANCORA</button><button class="home emo" id="tomenu" aria-label="Torna alla casa">🏠</button></div></div>`;
-  $('#dots').innerHTML='';confetti();good();speak(STUDENT?'Bravo! Hai finito! Tocca la busta verde per consegnare alla maestra.':'Bravo! Hai finito!');
+  $('#dots').innerHTML='';confetti();good();speak(STUDENT?'Hai finito! Tocca la busta verde per consegnare alla maestra.':'Hai finito!');
   bindSend();$('#again').onclick=again;$('#tomenu').onclick=home;
 }
 /* domanda generica con tastiera vocali */
@@ -625,7 +625,7 @@ function gameHunt(){
       if(b.classList.contains('found'))return;
       if(isT(c)){b.classList.add('found');b.style.background=COL[c];b.style.borderColor=COL[c];got++;tick();speak(c);upd();
         if(got>=need){good();confetti();praise();$('#hsend').innerHTML=sendHTML('Caccia alle vocali ('+(target==='TUTTE'?'tutte':target)+')',got,ko);bindSend();
-          if(STUDENT)setTimeout(()=>speak('Bravo! Tocca la busta verde per consegnare alla maestra.'),600);}}
+          if(STUDENT)setTimeout(()=>speak('Tocca la busta verde per consegnare alla maestra.'),600);}}
       else{ko++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),500);bad();}});
   };
   const chips=['TUTTE',...VOW];
