@@ -292,6 +292,11 @@ header{background:transparent!important;box-shadow:none!important}
   border:none!important;box-shadow:none!important;border-radius:22%!important;width:clamp(52px,10vh,86px)!important;height:clamp(52px,10vh,86px)!important;
   filter:drop-shadow(0 4px 3px rgba(40,90,140,.25))}
 .home:active{transform:translateY(3px) scale(.96)}
+/* quadratino con il punto di domanda: centrato e con il ? dentro */
+.word{justify-content:center}
+.q{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;
+  width:clamp(46px,8vh,66px)!important;height:clamp(46px,8vh,66px)!important;
+  font-size:clamp(26px,5vh,42px)!important;line-height:1!important;letter-spacing:0!important;padding:0!important;margin:0 auto}
 </style>
 </head>
 <body>
@@ -553,7 +558,7 @@ function gameInitial(){
   const pool=W.filter(x=>isV(x.w[0]));
   rounds('VOCALE INIZIALE','var(--I)',()=>deck(pool,x=>x.w[0],{A:2,E:2,I:2,O:2,U:2}),(st,it,done,first)=>{
     ask(st,{first,auto:it.w,say:'Guarda la figura e ascolta il suo nome. Con quale vocale inizia? Tocca la vocale giusta.',prompt:'CON QUALE VOCALE <span style="color:var(--U)">INIZIA</span>?',
-      card:`<div class="pic emo" id="pic">${PIC(it.w,it.e)}</div><button class="listen" id="lis">🔊 ASCOLTA IL NOME</button><div class="word lt" id="wd"><span class="q">?</span>${'<span style="opacity:.0">'+it.w.slice(1)+'</span>'}</div>`,
+      card:`<div class="pic emo" id="pic">${PIC(it.w,it.e)}</div><button class="listen" id="lis">🔊 ASCOLTA IL NOME</button><div class="word lt" id="wd"><span class="q">?</span></div>`,
       answer:it.w[0],init:()=>{const s=()=>speak(it.w);$('#pic').onclick=s;$('#lis').onclick=s;},
       reveal:()=>{$('#wd').innerHTML=cw(it.w,'first');speak(it.w);}},done);
   });
@@ -564,7 +569,7 @@ function gameFinal(){
   const last=x=>base(x.w[x.w.length-1]);
   rounds('VOCALE FINALE','var(--O)',()=>deck(pool,last,{A:2,E:2,I:2,O:3,U:1}),(st,it,done,first)=>{
     ask(st,{first,auto:it.w,say:'Guarda la figura e ascolta il suo nome. Con quale vocale finisce? Tocca la vocale giusta.',prompt:'CON QUALE VOCALE <span style="color:var(--U)">FINISCE</span>?',
-      card:`<div class="pic emo" id="pic">${PIC(it.w,it.e)}</div><button class="listen" id="lis">🔊 ASCOLTA IL NOME</button><div class="word lt" id="wd"><span style="opacity:0">${it.w.slice(0,-1)}</span><span class="q">?</span></div>`,
+      card:`<div class="pic emo" id="pic">${PIC(it.w,it.e)}</div><button class="listen" id="lis">🔊 ASCOLTA IL NOME</button><div class="word lt" id="wd"><span class="q">?</span></div>`,
       answer:last(it),init:()=>{const s=()=>speak(it.w);$('#pic').onclick=s;$('#lis').onclick=s;},
       reveal:()=>{$('#wd').innerHTML=cw(it.w,'last');speak(it.w);}},done);
   });
